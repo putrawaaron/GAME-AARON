@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Aaron - Cat Run Beach</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   HALAMAN DEPAN
+========================= */
+
+#menu {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.45)
+        ),
+        linear-gradient(#38bdf8, #facc15);
+}
+
+.menu-box {
+    animation: muncul 1.5s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-box h1 {
+    font-size: clamp(30px, 6vw, 65px);
+    text-shadow: 3px 3px 10px #000;
+    margin-bottom: 15px;
+}
+
+.menu-box p {
+    font-size: 24px;
+    margin-bottom: 45px;
+    text-shadow: 2px 2px 5px #000;
+}
+
+#next {
+    display: inline-block;
+    padding: 15px 50px;
+
+    background: white;
+    color: #087ea4;
+
+    border-radius: 40px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px #0005;
+
+    transition: 0.25s;
+}
+
+#next:hover {
+    transform: scale(1.12);
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+#game {
+    display: none;
+
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            #42c7f5 0%,
+            #8be3ff 45%,
+            #f8d477 46%,
+            #f4c76b 100%
+        );
+}
+
+
+/* =========================
+   MATAHARI
+========================= */
+
+.sun {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background: #ffe45c;
+
+    right: 10%;
+    top: 8%;
+
+    box-shadow:
+        0 0 30px #ffe45c,
+        0 0 70px #fff3a0;
+}
+
+
+/* =========================
+   AWAN
+========================= */
+
+.cloud {
+    position: absolute;
+
+    width: 130px;
+    height: 40px;
+
+    background: white;
+
+    border-radius: 50px;
+
+    opacity: 0.8;
+
+    animation: awan 18s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+
+    position: absolute;
+
+    background: white;
+
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 65px;
+    height: 65px;
+
+    left: 20px;
+    bottom: 5px;
+}
+
+.cloud::after {
+    width: 55px;
+    height: 55px;
+
+    right: 15px;
+    bottom: 0;
+}
+
+.cloud1 {
+    top: 12%;
+    left: 100%;
+}
+
+.cloud2 {
+    top: 25%;
+    left: 60%;
+
+    animation-delay: -8s;
+}
+
+@keyframes awan {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-140vw);
+    }
+
+}
+
+
+/* =========================
+   LAUT
+========================= */
+
+.sea {
+    position: absolute;
+
+    left: 0;
+    bottom: 28%;
+
+    width: 200%;
+
+    height: 150px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #20aee5 0px,
+            #20aee5 20px,
+            #48c8ef 21px,
+            #48c8ef 35px
+        );
+
+    animation: laut 4s linear infinite;
+}
+
+@keyframes laut {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-150px);
+    }
+
+}
+
+
+/* =========================
+   PASIR BERGERAK
+========================= */
+
+.sand {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 200%;
+
+    height: 30%;
+
+    background:
+        radial-gradient(
+            circle,
+            #dcae55 2px,
+            transparent 3px
+        );
+
+    background-size: 35px 35px;
+
+    background-color: #f3cf79;
+
+    animation: pasir 3s linear infinite;
+}
+
+@keyframes pasir {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100px);
+    }
+
+}
+
+
+/* =========================
+   POHON KELAPA
+========================= */
+
+.palm {
+    position: absolute;
+
+    bottom: 27%;
+
+    width: 25px;
+    height: 190px;
+
+    background: #75421f;
+
+    border-radius: 20px;
+
+    animation: pohon 7s linear infinite;
+}
+
+.palm::before {
+    content: "🌴";
+
+    position: absolute;
+
+    font-size: 100px;
+
+    top: -80px;
+    left: -45px;
+}
+
+.palm1 {
+    right: -150px;
+}
+
+.palm2 {
+    right: 40%;
+
+    transform: scale(0.7);
+
+    animation-delay: -3s;
+}
+
+@keyframes pohon {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-130vw);
+    }
+
+}
+
+
+/* =========================
+   KUCING
+========================= */
+
+#cat {
+    position: absolute;
+
+    left: 17%;
+
+    bottom: 30%;
+
+    width: 90px;
+    height: 100px;
+
+    z-index: 10;
+
+    transition: bottom 0.1s;
+}
+
+
+/* Kepala */
+
+.head {
+    position: absolute;
+
+    left: 17px;
+    top: 5px;
+
+    width: 58px;
+    height: 52px;
+
+    background: #f39b38;
+
+    border-radius: 50%;
+}
+
+
+/* Telinga */
+
+.ear {
+    position: absolute;
+
+    top: -10px;
+
+    width: 25px;
+    height: 30px;
+
+    background: #f39b38;
+
+    transform: rotate(45deg);
+}
+
+.ear.left {
+    left: 3px;
+}
+
+.ear.right {
+    right: 3px;
+}
+
+
+/* Mata */
+
+.eye {
+    position: absolute;
+
+    top: 21px;
+
+    width: 9px;
+    height: 9px;
+
+    background: black;
+
+    border-radius: 50%;
+}
+
+.eye.left {
+    left: 13px;
+}
+
+.eye.right {
+    right: 13px;
+}
+
+
+/* Hidung */
+
+.nose {
+    position: absolute;
+
+    top: 31px;
+    left: 25px;
+
+    width: 8px;
+    height: 6px;
+
+    background: #e45b68;
+
+    border-radius: 50%;
+}
+
+
+/* Badan */
+
+.body-cat {
+    position: absolute;
+
+    left: 12px;
+    top: 47px;
+
+    width: 62px;
+    height: 42px;
+
+    background: #df8328;
+
+    border-radius: 50%;
+}
+
+
+/* Kaki */
+
+.leg {
+    position: absolute;
+
+    top: 75px;
+
+    width: 13px;
+    height: 35px;
+
+    background: #c66d20;
+
+    border-radius: 10px;
+
+    transform-origin: top center;
+}
+
+.leg1 {
+    left: 22px;
+
+    animation: kaki1 0.25s infinite alternate;
+}
+
+.leg2 {
+    left: 52px;
+
+    animation: kaki2 0.25s infinite alternate;
+}
+
+@keyframes kaki1 {
+
+    from {
+        transform: rotate(30deg);
+    }
+
+    to {
+        transform: rotate(-30deg);
+    }
+
+}
+
+@keyframes kaki2 {
+
+    from {
+        transform: rotate(-30deg);
+    }
+
+    to {
+        transform: rotate(30deg);
+    }
+
+}
+
+
+/* Ekor */
+
+.tail {
+    position: absolute;
+
+    right: -25px;
+    top: 53px;
+
+    width: 45px;
+    height: 18px;
+
+    border: 8px solid #c66d20;
+
+    border-left: none;
+
+    border-radius: 0 30px 30px 0;
+
+    transform: rotate(-20deg);
+}
+
+
+/* =========================
+   LOMPAT
+========================= */
+
+.jump {
+    animation: lompat 0.75s ease;
+}
+
+@keyframes lompat {
+
+    0% {
+        bottom: 30%;
+    }
+
+    50% {
+        bottom: 60%;
+    }
+
+    100% {
+        bottom: 30%;
+    }
+
+}
+
+
+/* =========================
+   PENGHALANG
+========================= */
+
+#obstacle {
+    position: absolute;
+
+    bottom: 30%;
+
+    right: -150px;
+
+    width: 65px;
+    height: 85px;
+
+    background: #9a642f;
+
+    border-radius: 12px;
+
+    z-index: 8;
+
+    animation: obstacleMove 5s linear infinite;
+
+    animation-delay: 2s;
+}
+
+#obstacle::before {
+    content: "";
+
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    background: #70431f;
+
+    border-radius: 50%;
+
+    top: 18px;
+    left: 17px;
+}
+
+@keyframes obstacleMove {
+
+    from {
+        right: -200px;
+    }
+
+    to {
+        right: 120%;
+    }
+
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+#score {
+    position: absolute;
+
+    top: 20px;
+    left: 25px;
+
+    z-index: 30;
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    text-shadow: 2px 2px 5px #000;
+}
+
+
+/* =========================
+   TOMBOL LOMPAT
+========================= */
+
+#jumpBtn {
+    position: absolute;
+
+    right: 30px;
+    bottom: 25px;
+
+    z-index: 30;
+
+    padding: 18px 35px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: #ffcc00;
+
+    color: #222;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #0005;
+
+    transition: 0.15s;
+}
+
+#jumpBtn:active {
+    transform: scale(0.9);
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver {
+    display: none;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background: #0009;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.gameOverBox {
+    background: #222;
+
+    padding: 35px;
+
+    border-radius: 25px;
+}
+
+.gameOverBox h2 {
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+#restart {
+    margin-top: 20px;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #ffcc00;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     HALAMAN PERTAMA
+========================= -->
+
+<div id="menu">
+
+    <div class="menu-box">
+
+        <h1>
+            SELAMAT DATANG<br>
+            DI GAME AARON
+        </h1>
+
+        <p>
+            Selamat menikmati 🐱🏖️
+        </p>
+
+        <div id="next">
+            NEXT ➜
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<div id="game">
+
+    <!-- Matahari -->
+    <div class="sun"></div>
+
+    <!-- Awan -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+
+    <!-- Laut -->
+    <div class="sea"></div>
+
+
+    <!-- Pohon kelapa -->
+    <div class="palm palm1"></div>
+    <div class="palm palm2"></div>
+
+
+    <!-- Pasir -->
+    <div class="sand"></div>
+
+
+    <!-- KUCING -->
+    <div id="cat">
+
+        <div class="head">
+
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="nose"></div>
+
+        </div>
+
+        <div class="body-cat"></div>
+
+        <div class="leg leg1"></div>
+        <div class="leg leg2"></div>
+
+        <div class="tail"></div>
+
+    </div>
+
+
+    <!-- PENGHALANG -->
+    <div id="obstacle"></div>
+
+
+    <!-- SCORE -->
+    <div id="score">
+        🏆 Score:
+        <span id="scoreNumber">0</span>
+    </div>
+
+
+    <!-- TOMBOL LOMPAT -->
+    <button id="jumpBtn">
+        ⬆ LOMPAT
+    </button>
+
+
+    <!-- GAME OVER -->
+    <div id="gameOver">
+
+        <div class="gameOverBox">
+
+            <h2>GAME OVER 💥</h2>
+
+            <p>
+                Score kamu:
+                <span id="finalScore">0</span>
+            </p>
+
+            <button id="restart">
+                MAIN LAGI
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   ELEMENT
+========================= */
+
+const menu = document.getElementById("menu");
+const game = document.getElementById("game");
+
+const next = document.getElementById("next");
+
+const cat = document.getElementById("cat");
+
+const jumpBtn = document.getElementById("jumpBtn");
+
+const obstacle = document.getElementById("obstacle");
+
+const scoreNumber = document.getElementById("scoreNumber");
+
+const gameOver = document.getElementById("gameOver");
+
+const finalScore = document.getElementById("finalScore");
+
+const restart = document.getElementById("restart");
+
+
+let jumping = false;
+let gameRunning = false;
+
+let score = 0;
+
+
+/* =========================
+   MASUK GAME
+========================= */
+
+next.addEventListener("click", function() {
+
+    menu.style.display = "none";
+
+    game.style.display = "block";
+
+    gameRunning = true;
+
+});
+
+
+/* =========================
+   FUNGSI LOMPAT
+========================= */
+
+function jump() {
+
+    if (!gameRunning) return;
+
+    if (jumping) return;
+
+    jumping = true;
+
+    cat.classList.add("jump");
+
+
+    setTimeout(function() {
+
+        cat.classList.remove("jump");
+
+        jumping = false;
+
+    }, 750);
+
+}
+
+
+/* Tombol */
+
+jumpBtn.addEventListener("click", jump);
+
+
+/* Keyboard */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.code === "Space") {
+
+        event.preventDefault();
+
+        jump();
+
+    }
+
+});
+
+
+/* =========================
+   SCORE
+========================= */
+
+setInterval(function() {
+
+    if (!gameRunning) return;
+
+    score++;
+
+    scoreNumber.textContent = score;
+
+}, 100);
+
+
+/* =========================
+   DETEKSI TABRAKAN
+========================= */
+
+setInterval(function() {
+
+    if (!gameRunning) return;
+
+
+    const catRect =
+        cat.getBoundingClientRect();
+
+    const obstacleRect =
+        obstacle.getBoundingClientRect();
+
+
+    const tabrakan =
+        catRect.left < obstacleRect.right &&
+        catRect.right > obstacleRect.left &&
+        catRect.top < obstacleRect.bottom &&
+        catRect.bottom > obstacleRect.top;
+
+
+    if (tabrakan) {
+
+        gameRunning = false;
+
+        finalScore.textContent = score;
+
+        gameOver.style.display = "flex";
+
+    }
+
+}, 30);
+
+
+/* =========================
+   MAIN LAGI
+========================= */
+
+restart.addEventListener("click", function() {
+
+    score = 0;
+
+    scoreNumber.textContent = "0";
+
+    gameOver.style.display = "none";
+
+    gameRunning = true;
+
+    obstacle.style.animation = "none";
+
+    void obstacle.offsetWidth;
+
+    obstacle.style.animation =
+        "obstacleMove 5s linear infinite";
+
+});
+
+</script>
+
+</body>
+</html>
